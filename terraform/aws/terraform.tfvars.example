@@ -1,0 +1,45 @@
+# AWS Configuration
+aws_region = "us-west-2"
+
+# General Configuration
+environment  = "prod"
+project_name = "nomad-cluster"
+vpc_cidr     = "10.0.0.0/16"
+
+# Key Pair (must exist in AWS)
+key_name = "your-key-pair-name"
+
+# Nomad Server Configuration
+nomad_server_instance_type = "t3.medium"
+nomad_server_count        = 3
+
+# Nomad Client Configuration
+nomad_client_instance_type    = "t3.large"
+nomad_client_min_size         = 1
+nomad_client_max_size         = 10
+nomad_client_desired_capacity = 2
+
+# Consul Server Configuration
+consul_server_instance_type = "t3.small"
+consul_server_count        = 3
+
+# Vault Server Configuration
+vault_server_instance_type = "t3.small"
+vault_server_count        = 3
+
+# Monitoring Configuration
+monitoring_instance_type = "t3.medium"
+
+# Domain Configuration (optional)
+domain_name     = "your-domain.com"
+certificate_arn = "arn:aws:acm:us-west-2:123456789012:certificate/12345678-1234-1234-1234-123456789012"
+
+# Security Configuration
+allowed_cidr_blocks = ["0.0.0.0/0"]  # Restrict this to your IP ranges
+
+# Backup Configuration
+backup_retention_days = 30
+
+# Vault Configuration
+enable_vault_auto_unseal = true
+vault_kms_key_id        = ""  # Leave empty to create a new KMS key
